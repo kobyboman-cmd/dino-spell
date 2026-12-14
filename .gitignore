@@ -1,0 +1,6 @@
+# Excluded: local word list & generated audio files
+words_data.js
+audio/
+*.mp3
+.DS_Store
+Thumbs.db

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Spell Hatchery — Spelling Bee Adventure</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="scenery-hills" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="brand-title">
+        <span>🦕</span>
+        <span>Dino Spell Hatchery</span>
+      </div>
+      <div class="hud-actions">
+        <span class="pill-stat" id="hud-streak">🔥 0 Streak</span>
+        <span class="pill-stat" id="hud-dinos">🦕 0/30 Dinos</span>
+        <button type="button" class="btn btn-sm btn-mode" id="btn-toggle-mode"
+          title="Switch between Keyboard and Letter Tiles">
+          ⌨️ Keyboard
+        </button>
+        <button type="button" class="btn btn-sm" id="btn-mute" title="Mute or unmute sound effects">
+          🔊 SFX On
+        </button>
+        <button type="button" class="btn btn-sm btn-park" id="btn-open-park">
+          🦕 Dino Park
+        </button>
+        <button type="button" class="btn btn-sm btn-parents" id="btn-open-parents">
+          ⚙️ Parents
+        </button>
+      </div>
+    </header>
+
+    <!-- Egg Points Meter & Round Progress -->
+    <section class="mission-bar" aria-label="Egg Points Progress">
+      <div class="mission-label" id="egg-meter-label">🥚 Egg: 0 / 200 pts</div>
+      <div class="egg-meter-track">
+        <div class="egg-meter-fill" id="egg-meter-fill"></div>
+      </div>
+      <span class="egg-pts-badge" id="hud-total-pts">⭐ 0 pts</span>
+      <span class="round-badge" id="hud-round">Round: 0 / 10</span>
+      <span class="pill-stat" id="hud-tier">🐝 All 450</span>
+    </section>
+
+    <!-- Main Spelling Stage -->
+    <main class="stage-card">
+      <div class="characters-row">
+        <div class="char-panel char-buddy">
+          <div id="buddy-stage"></div>
+          <div class="char-caption" id="buddy-caption">Buddy: Sprout</div>
+        </div>
+
+        <div class="speech-bubble" id="speech-bubble">
+          <div class="speech-main" id="buddy-speech">Listen closely and spell the word!</div>
+          <div class="clue-box" id="clue-box">
+            <span class="pos-tag" id="word-pos">noun</span>
+            <span id="word-def">Loading word...</span>
+          </div>
+          <div id="word-meta" style="margin-top:6px; font-size:12px; font-weight:700; color:#64748b;"></div>
+        </div>
+
+        <div class="char-panel char-egg">
+          <div id="egg-stage"></div>
+          <div class="char-caption" id="egg-caption">200 pts to hatch</div>
+        </div>
+      </div>
+
+      <!-- Audio & Clue Controls -->
+      <div class="audio-controls">
+        <button type="button" class="btn btn-audio" id="btn-hear">🔊 Hear Word <kbd class="kbd">1</kbd></button>
+        <button type="button" class="btn btn-slow" id="btn-slow">🐢 Slow <kbd class="kbd">2</kbd></button>
+        <button type="button" class="btn btn-clue" id="btn-read-clue">📖 Read Clue <kbd class="kbd">3</kbd></button>
+        <button type="button" class="btn btn-voice" id="btn-voice">🎤 Speak Letters <kbd class="kbd">4</kbd></button>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="voice-status hidden" id="voice-status" style="display:none;"></div>
+      </div>
+
+      <!-- Free-Length Typing Tray -->
+      <div class="slots-area" id="slots-area" tabindex="0" aria-label="Word spelling tray"></div>
+      <input type="text" id="mobile-type-input" class="hidden-type-input" autocomplete="off" autocorrect="off"
+        autocapitalize="off" spellcheck="false" />
+
+      <!-- Letter Tiles Mode Tray -->
+      <div class="tiles-tray hidden" id="tiles-tray" style="display:none;"></div>
+
+      <!-- Feedback Banner -->
+      <div class="feedback-banner hidden" id="feedback-banner" style="display:none;"></div>
+
+      <!-- Primary Submit / Next Buttons -->
+      <div class="submit-row" id="submit-row">
+        <button type="button" class="btn btn-clear" id="btn-clear">⌫ Clear</button>
+        <button type="button" class="btn btn-check" id="btn-check">CHECK! ✨</button>
+      </div>
+
+      <div class="keyboard-tip" id="input-tip">
+        Type letters on your keyboard &amp; press <strong>Enter</strong> • Shortcuts: <strong>1</strong> (or <strong>Tab</strong>) Word • <strong>2</strong> Slow • <strong>3</strong> Clue • <strong>4</strong> Mic
+      </div>
+    </main>
+  </div>
+
+  <!-- Welcome Overlay (Unlocks Browser Audio) -->
+  <div class="overlay" id="welcome-overlay">
+    <div class="modal-card welcome-card">
+      <div class="welcome-dinos" id="welcome-dinos"></div>
+      <h1 style="margin:6px 0; font-size:32px; color:#15803d;">Dino Spell Hatchery!</h1>
+      <p style="font-size:17px; color:#475569; margin:6px 0 12px;">
+        Listen to each spelling word, earn points by difficulty, and hatch 30 unique baby dinosaurs for your Dino Park!
+      </p>
+      <p style="font-size:14px; color:#64748b; margin:0 0 10px;" id="welcome-summary"></p>
+      <button type="button" class="btn btn-start" id="btn-start-adventure">START ADVENTURE! 🦖</button>
+    </div>
+  </div>
+
+  <!-- Round Complete Modal (Between Egg Hatches) -->
+  <div class="overlay hidden" id="round-overlay">
+    <div class="modal-card welcome-card">
+      <div style="font-size:18px; font-weight:800; color:#0284c7; letter-spacing:0.05em;">🌟 ROUND COMPLETE! 🌟</div>
+      <h2 style="font-size:28px; color:#15803d; margin:8px 0;" id="round-title">Awesome Spelling Round!</h2>
+      <div id="round-egg-preview" style="display:flex; justify-content:center; margin:6px 0;"></div>
+      <div id="round-stats" style="font-size:16px; font-weight:700; color:#334155; margin:10px 0 18px;"></div>
+      <div class="submit-row">
+        <button type="button" class="btn btn-sm btn-park" style="font-size:17px; padding:12px 20px;"
+          id="btn-round-park">🦕 Visit Dino Park</button>
+        <button type="button" class="btn btn-check" id="btn-next-round">NEXT ROUND! 🦖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Egg Hatch Celebration Modal -->
+  <div class="overlay hidden" id="hatch-overlay">
+    <div class="modal-card">
+      <div style="font-size:18px; font-weight:800; color:#d97706; letter-spacing:0.05em;">🎉 EGG HATCHED! 🎉</div>
+      <div class="hatch-title" id="hatch-title">You Hatched Chomp!</div>
+      <div id="hatch-rarity-wrap" style="margin-bottom:6px;"></div>
+      <div class="hatch-dino-stage" id="hatch-dino-stage"></div>
+      <div class="hatch-fact" id="hatch-fact"></div>
+      <div id="hatch-stats" style="font-size:16px; font-weight:700; color:#334155; margin-bottom:16px;"></div>
+      <div class="submit-row">
+        <button type="button" class="btn btn-sm btn-park" style="font-size:17px; padding:12px 20px;"
+          id="btn-hatch-park">🦕 Visit Dino Park</button>
+        <button type="button" class="btn btn-check" id="btn-next-mission">KEEP SPELLING! 🥚</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dino Park Modal -->
+  <div class="overlay hidden" id="park-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🦕 My Dino Park (30 Species)</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-park">✖ Close</button>
+      </div>
+      <p style="margin:0 0 8px; font-size:15px; color:#475569;">
+        Tap any hatched dinosaur to hear it chirp and set it as your cheering spelling buddy!
+      </p>
+      <div class="park-grid" id="park-grid"></div>
+    </div>
+  </div>
+
+  <!-- Parent Corner Modal -->
+  <div class="overlay hidden" id="parents-overlay">
+    <div class="modal-card parent-panel">
+      <div class="modal-header">
+        <h2>⚙️ Parent Corner</h2>
+        <button type="button" class="btn btn-sm" id="btn-close-parents">✖ Close</button>
+      </div>
+      <p style="margin:0 0 10px; font-size:14px; color:#475569;">
+        Points scale by difficulty (One Bee: 10 pts, Two Bee: 25 pts, Three Bee: 50 pts, +25 per 5-streak) and carry
+        forward continuously. Shortcuts: <strong>1</strong>/<strong>Tab</strong> (Word), <strong>2</strong> (Slow), <strong>3</strong> (Clue), <strong>4</strong> (Voice letter-spelling). SM-2 spaced repetition runs automatically.
+      </p>
+
+      <div class="parent-grid" id="parent-stats-grid"></div>
+
+      <div class="setting-row">
+        <label for="sel-tier"><strong>Word Tier:</strong></label>
+        <select id="sel-tier">
+          <option value="1">One Bee (1–150 · 10 pts)</option>
+          <option value="2">Two Bee (151–300 · 25 pts)</option>
+          <option value="3">Three Bee (301–450 · 50 pts)</option>
+          <option value="all">All 450 Words (1–450)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="sel-mission-size"><strong>Words per Study Round:</strong></label>
+        <select id="sel-mission-size">
+          <option value="5">5 words (Quick Round)</option>
+          <option value="10">10 words (Standard Round)</option>
+          <option value="15">15 words (Long Round)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="chk-auto-clue"><strong>Auto-read definition after word audio:</strong></label>
+        <input type="checkbox" id="chk-auto-clue" />
+      </div>
+
+      <div class="setting-row">
+        <label for="chk-sfx"><strong>Sound effects &amp; fanfares:</strong></label>
+        <input type="checkbox" id="chk-sfx" />
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Fast-Forward Past One Bee (Words 1–150):</strong>
+          <div style="font-size:12px; color:#64748b;">Marks words 1–150 as mastered (14d interval) so he jumps right
+            into Two Bee (#151)!</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-park" id="btn-master-tier1">⚡ Mark One Bee Mastered</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong>Tricky Words (Words Missed Before):</strong>
+        <div class="tricky-list" id="tricky-list">No tricky words yet!</div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <button type="button" class="btn btn-sm btn-mode" id="btn-export-save">💾 Export Progress Backup</button>
+        <label class="btn btn-sm btn-park" style="cursor:pointer;">
+          📂 Import Backup
+          <input type="file" id="file-import-save" accept=".json" style="display:none;" />
+        </label>
+        <button type="button" class="btn btn-sm" style="background:#fee2e2; color:#991b1b; border-bottom-color:#fca5a5;"
+          id="btn-reset-save">🗑️ Reset All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words_data.example.js"></script>
+  <script src="words_data.js"></script>
+  <script src="dinos.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
