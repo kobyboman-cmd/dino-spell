@@ -87,7 +87,7 @@
       <!-- Free-Length Typing Tray -->
       <div class="slots-area" id="slots-area" tabindex="0" aria-label="Word spelling tray"></div>
       <input type="text" id="mobile-type-input" class="hidden-type-input" autocomplete="off" autocorrect="off"
-        autocapitalize="off" spellcheck="false" />
+        autocapitalize="off" spellcheck="false" enterkeyhint="done" />
 
       <!-- Letter Tiles Mode Tray -->
       <div class="tiles-tray hidden" id="tiles-tray" style="display:none;"></div>
@@ -137,14 +137,15 @@
 
   <!-- Egg Hatch Celebration Modal -->
   <div class="overlay hidden" id="hatch-overlay">
-    <div class="modal-card">
-      <div style="font-size:18px; font-weight:800; color:#d97706; letter-spacing:0.05em;">🎉 EGG HATCHED! 🎉</div>
+    <div class="modal-card hatch-modal-card">
+      <div id="hatch-kicker" style="font-size:18px; font-weight:800; color:#d97706; letter-spacing:0.05em;">🎉 EGG HATCHED! 🎉</div>
       <div class="hatch-title" id="hatch-title">You Hatched Chomp!</div>
       <div id="hatch-rarity-wrap" style="margin-bottom:6px;"></div>
       <div class="hatch-dino-stage" id="hatch-dino-stage"></div>
+      <div class="hatch-tap-hint" id="hatch-tap-hint"></div>
       <div class="hatch-fact" id="hatch-fact"></div>
       <div id="hatch-stats" style="font-size:16px; font-weight:700; color:#334155; margin-bottom:16px;"></div>
-      <div class="submit-row">
+      <div class="submit-row" id="hatch-actions">
         <button type="button" class="btn btn-sm btn-park" style="font-size:17px; padding:12px 20px;"
           id="btn-hatch-park">🦕 Visit Dino Park</button>
         <button type="button" class="btn btn-check" id="btn-next-mission">KEEP SPELLING! 🥚</button>

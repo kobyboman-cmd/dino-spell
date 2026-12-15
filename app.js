@@ -117,6 +117,162 @@
     };
   }
 
+  // Unique original 8-bit chiptune dino cries (inspired by classic handheld RPG vibes)
+  const DINO_CRIES = {
+    sprout: [
+      { wave: "triangle", f0: 520, f1: 780, dur: 0.10, delay: 0, vol: 0.14, slide: "step", steps: 3 },
+      { wave: "square", f0: 780, f1: 980, dur: 0.13, delay: 0.09, vol: 0.09, slide: "exp" },
+    ],
+    chomp: [
+      { wave: "sawtooth", f0: 290, f1: 155, dur: 0.12, delay: 0, vol: 0.11, slide: "step", steps: 4 },
+      { wave: "square", f0: 210, f1: 130, dur: 0.14, delay: 0.11, vol: 0.10, slide: "exp" },
+      { noise: true, dur: 0.06, delay: 0.10, vol: 0.07, cutoff: 900, endCutoff: 400 },
+    ],
+    trike: [
+      { wave: "square", f0: 330, f1: 392, dur: 0.08, delay: 0, vol: 0.09, slide: "none" },
+      { wave: "square", f0: 392, f1: 494, dur: 0.08, delay: 0.09, vol: 0.09, slide: "none" },
+      { wave: "square", f0: 494, f1: 370, dur: 0.15, delay: 0.18, vol: 0.10, slide: "step", steps: 4 },
+    ],
+    spike: [
+      { wave: "triangle", f0: 440, f1: 620, dur: 0.07, delay: 0, vol: 0.13, slide: "step", steps: 3 },
+      { wave: "square", f0: 520, f1: 720, dur: 0.07, delay: 0.08, vol: 0.08, slide: "step", steps: 3 },
+      { wave: "triangle", f0: 620, f1: 860, dur: 0.11, delay: 0.16, vol: 0.13, slide: "step", steps: 3 },
+    ],
+    stretch: [
+      { wave: "triangle", f0: 220, f1: 660, dur: 0.24, delay: 0, vol: 0.14, slide: "exp", vibHz: 14, vibDepth: 12 },
+      { wave: "triangle", f0: 660, f1: 580, dur: 0.14, delay: 0.23, vol: 0.12, slide: "exp" },
+    ],
+    zoom: [
+      { wave: "square", f0: 920, f1: 1480, dur: 0.09, delay: 0, vol: 0.08, slide: "exp" },
+      { wave: "triangle", f0: 1480, f1: 680, dur: 0.16, delay: 0.08, vol: 0.12, slide: "step", steps: 6 },
+      { noise: true, dur: 0.10, delay: 0.05, vol: 0.05, cutoff: 2600, endCutoff: 1100 },
+    ],
+    tank: [
+      { wave: "square", f0: 155, f1: 115, dur: 0.11, delay: 0, vol: 0.11, slide: "step", steps: 3 },
+      { wave: "sawtooth", f0: 140, f1: 185, dur: 0.15, delay: 0.12, vol: 0.09, slide: "step", steps: 3 },
+      { noise: true, dur: 0.05, delay: 0.02, vol: 0.06, cutoff: 550, endCutoff: 250 },
+    ],
+    splash: [
+      { wave: "triangle", f0: 420, f1: 880, dur: 0.09, delay: 0, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 540, f1: 1080, dur: 0.11, delay: 0.09, vol: 0.13, slide: "exp" },
+      { noise: true, dur: 0.14, delay: 0.15, vol: 0.07, cutoff: 2200, endCutoff: 750 },
+    ],
+    dash: [
+      { wave: "square", f0: 620, f1: 930, dur: 0.055, delay: 0, vol: 0.09, slide: "exp" },
+      { wave: "square", f0: 740, f1: 1110, dur: 0.055, delay: 0.06, vol: 0.09, slide: "exp" },
+      { wave: "square", f0: 880, f1: 1320, dur: 0.09, delay: 0.12, vol: 0.09, slide: "step", steps: 4 },
+    ],
+    toot: [
+      { wave: "sawtooth", f0: 392, f1: 587, dur: 0.12, delay: 0, vol: 0.10, slide: "exp" },
+      { wave: "square", f0: 587, f1: 587, dur: 0.19, delay: 0.12, vol: 0.10, vibHz: 18, vibDepth: 16 },
+    ],
+    pebble: [
+      { wave: "triangle", f0: 280, f1: 180, dur: 0.07, delay: 0, vol: 0.15, slide: "exp" },
+      { wave: "square", f0: 340, f1: 240, dur: 0.07, delay: 0.09, vol: 0.10, slide: "exp" },
+      { wave: "triangle", f0: 420, f1: 560, dur: 0.11, delay: 0.18, vol: 0.13, slide: "step", steps: 3 },
+    ],
+    finny: [
+      { wave: "sawtooth", f0: 310, f1: 470, dur: 0.14, delay: 0, vol: 0.10, slide: "step", steps: 5 },
+      { wave: "triangle", f0: 470, f1: 360, dur: 0.15, delay: 0.13, vol: 0.13, vibHz: 16, vibDepth: 20 },
+    ],
+    nugget: [
+      { wave: "triangle", f0: 494, f1: 659, dur: 0.07, delay: 0, vol: 0.13, slide: "none" },
+      { wave: "square", f0: 659, f1: 784, dur: 0.07, delay: 0.08, vol: 0.08, slide: "none" },
+      { wave: "triangle", f0: 587, f1: 440, dur: 0.13, delay: 0.16, vol: 0.13, slide: "step", steps: 3 },
+    ],
+    spark: [
+      { wave: "square", f0: 760, f1: 1420, dur: 0.10, delay: 0, vol: 0.09, slide: "step", steps: 5, vibHz: 32, vibDepth: 55 },
+      { wave: "square", f0: 1180, f1: 640, dur: 0.12, delay: 0.11, vol: 0.09, slide: "step", steps: 4, vibHz: 28, vibDepth: 45 },
+    ],
+    blossom: [
+      { wave: "triangle", f0: 587, f1: 740, dur: 0.08, delay: 0, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 740, f1: 988, dur: 0.09, delay: 0.08, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 988, f1: 1175, dur: 0.14, delay: 0.17, vol: 0.13, vibHz: 12, vibDepth: 15 },
+    ],
+    crunch: [
+      { wave: "sawtooth", f0: 250, f1: 145, dur: 0.09, delay: 0, vol: 0.11, slide: "step", steps: 4 },
+      { noise: true, dur: 0.08, delay: 0.03, vol: 0.08, cutoff: 1400, endCutoff: 600 },
+      { wave: "square", f0: 320, f1: 190, dur: 0.12, delay: 0.12, vol: 0.10, slide: "step", steps: 4 },
+    ],
+    glider: [
+      { wave: "triangle", f0: 660, f1: 990, dur: 0.08, delay: 0, vol: 0.12, slide: "exp" },
+      { wave: "square", f0: 880, f1: 1320, dur: 0.08, delay: 0.08, vol: 0.07, slide: "exp" },
+      { wave: "triangle", f0: 1175, f1: 1568, dur: 0.14, delay: 0.16, vol: 0.12, vibHz: 20, vibDepth: 25 },
+    ],
+    stomp: [
+      { wave: "square", f0: 135, f1: 88, dur: 0.11, delay: 0, vol: 0.12, slide: "exp" },
+      { noise: true, dur: 0.08, delay: 0.01, vol: 0.08, cutoff: 420, endCutoff: 160 },
+      { wave: "sawtooth", f0: 195, f1: 120, dur: 0.14, delay: 0.14, vol: 0.10, slide: "step", steps: 3 },
+    ],
+    bubbles: [
+      { wave: "triangle", f0: 360, f1: 720, dur: 0.07, delay: 0, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 480, f1: 960, dur: 0.07, delay: 0.08, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 620, f1: 1240, dur: 0.09, delay: 0.16, vol: 0.13, slide: "exp" },
+    ],
+    leafy: [
+      { wave: "triangle", f0: 523, f1: 659, dur: 0.09, delay: 0, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 659, f1: 587, dur: 0.10, delay: 0.09, vol: 0.12, slide: "exp" },
+      { noise: true, dur: 0.10, delay: 0.07, vol: 0.05, cutoff: 3000, endCutoff: 1600 },
+    ],
+    zippy: [
+      { wave: "square", f0: 784, f1: 1175, dur: 0.045, delay: 0, vol: 0.08, slide: "none" },
+      { wave: "square", f0: 988, f1: 1397, dur: 0.045, delay: 0.05, vol: 0.08, slide: "none" },
+      { wave: "square", f0: 1175, f1: 1568, dur: 0.05, delay: 0.10, vol: 0.08, slide: "none" },
+      { wave: "square", f0: 1568, f1: 920, dur: 0.10, delay: 0.15, vol: 0.08, slide: "exp" },
+    ],
+    ember: [
+      { wave: "sawtooth", f0: 340, f1: 220, dur: 0.12, delay: 0, vol: 0.10, slide: "step", steps: 4 },
+      { noise: true, dur: 0.15, delay: 0.04, vol: 0.07, cutoff: 1800, endCutoff: 700 },
+      { wave: "sawtooth", f0: 260, f1: 420, dur: 0.14, delay: 0.12, vol: 0.10, slide: "exp", vibHz: 24, vibDepth: 22 },
+    ],
+    frosty: [
+      { wave: "triangle", f0: 1046, f1: 1397, dur: 0.08, delay: 0, vol: 0.12, slide: "step", steps: 3 },
+      { wave: "square", f0: 1568, f1: 1175, dur: 0.09, delay: 0.08, vol: 0.07, slide: "step", steps: 3 },
+      { wave: "triangle", f0: 1318, f1: 1760, dur: 0.13, delay: 0.17, vol: 0.12, vibHz: 22, vibDepth: 18 },
+    ],
+    atlas: [
+      { wave: "triangle", f0: 145, f1: 110, dur: 0.16, delay: 0, vol: 0.16, slide: "exp" },
+      { wave: "sawtooth", f0: 110, f1: 165, dur: 0.18, delay: 0.14, vol: 0.10, slide: "step", steps: 4 },
+      { wave: "triangle", f0: 165, f1: 130, dur: 0.14, delay: 0.30, vol: 0.14, slide: "exp" },
+    ],
+    comet: [
+      { wave: "triangle", f0: 1320, f1: 520, dur: 0.16, delay: 0, vol: 0.12, slide: "exp" },
+      { wave: "square", f0: 784, f1: 1568, dur: 0.14, delay: 0.13, vol: 0.08, slide: "step", steps: 5 },
+    ],
+    jade: [
+      { wave: "triangle", f0: 880, f1: 1108, dur: 0.08, delay: 0, vol: 0.13, slide: "none" },
+      { wave: "square", f0: 1318, f1: 1318, dur: 0.07, delay: 0.08, vol: 0.07, slide: "none" },
+      { wave: "triangle", f0: 1108, f1: 1661, dur: 0.14, delay: 0.15, vol: 0.12, slide: "step", steps: 3 },
+    ],
+    amber: [
+      { wave: "triangle", f0: 440, f1: 554, dur: 0.10, delay: 0, vol: 0.13, slide: "exp" },
+      { wave: "triangle", f0: 554, f1: 659, dur: 0.11, delay: 0.10, vol: 0.13, slide: "exp", vibHz: 14, vibDepth: 14 },
+      { wave: "square", f0: 659, f1: 880, dur: 0.12, delay: 0.21, vol: 0.08, slide: "step", steps: 3 },
+    ],
+    titan: [
+      { wave: "sawtooth", f0: 210, f1: 115, dur: 0.16, delay: 0, vol: 0.11, slide: "step", steps: 5 },
+      { wave: "square", f0: 160, f1: 280, dur: 0.14, delay: 0.15, vol: 0.10, slide: "step", steps: 4, vibHz: 20, vibDepth: 18 },
+      { noise: true, dur: 0.12, delay: 0.06, vol: 0.07, cutoff: 750, endCutoff: 300 },
+    ],
+    aurora: [
+      { wave: "triangle", f0: 523, f1: 784, dur: 0.09, delay: 0, vol: 0.12, slide: "exp", vibHz: 18, vibDepth: 22 },
+      { wave: "triangle", f0: 659, f1: 988, dur: 0.09, delay: 0.08, vol: 0.12, slide: "exp", vibHz: 18, vibDepth: 22 },
+      { wave: "square", f0: 880, f1: 1318, dur: 0.15, delay: 0.16, vol: 0.08, slide: "step", steps: 5, vibHz: 20, vibDepth: 25 },
+    ],
+    nova: [
+      { wave: "square", f0: 659, f1: 494, dur: 0.08, delay: 0, vol: 0.08, slide: "step", steps: 3 },
+      { wave: "triangle", f0: 587, f1: 1175, dur: 0.14, delay: 0.09, vol: 0.13, slide: "step", steps: 5 },
+      { wave: "square", f0: 988, f1: 1480, dur: 0.14, delay: 0.22, vol: 0.08, slide: "exp", vibHz: 24, vibDepth: 20 },
+    ],
+    king: [
+      { wave: "square", f0: 262, f1: 330, dur: 0.08, delay: 0, vol: 0.10, slide: "none" },
+      { wave: "square", f0: 330, f1: 392, dur: 0.08, delay: 0.09, vol: 0.10, slide: "none" },
+      { wave: "sawtooth", f0: 392, f1: 523, dur: 0.12, delay: 0.18, vol: 0.11, slide: "step", steps: 4 },
+      { wave: "square", f0: 523, f1: 392, dur: 0.16, delay: 0.29, vol: 0.10, vibHz: 18, vibDepth: 18 },
+    ],
+  };
+
+  window.DINO_CRIES = DINO_CRIES;
   window.parseSpokenLetters = parseSpokenLetters;
   if (typeof document === "undefined") return;
 
@@ -184,6 +340,7 @@
   // ---------- Web Audio Sound Synthesizer ----------
   const SoundFX = {
     ctx: null,
+    noiseBuffer: null,
     ensure() {
       if (!state.settings.sfxEnabled) return null;
       if (!this.ctx) {
@@ -194,6 +351,19 @@
         this.ctx.resume().catch(() => {});
       }
       return this.ctx;
+    },
+    getNoiseBuffer(ctx) {
+      if (this.noiseBuffer && this.noiseBuffer.sampleRate === ctx.sampleRate) {
+        return this.noiseBuffer;
+      }
+      const length = Math.floor(ctx.sampleRate * 0.35);
+      const buf = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      this.noiseBuffer = buf;
+      return buf;
     },
     tone(freq, dur, type = "sine", vol = 0.14, delay = 0) {
       const ctx = this.ensure();
@@ -210,6 +380,85 @@
       gain.connect(ctx.destination);
       osc.start(t);
       osc.stop(t + dur + 0.02);
+    },
+    chipNote(evt) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const delay = evt.delay || 0;
+      const dur = Math.max(0.03, evt.dur || 0.1);
+      const vol = evt.vol || 0.11;
+      const f0 = Math.max(40, evt.f0 || 440);
+      const f1 = Math.max(40, evt.f1 || f0);
+      const t = ctx.currentTime + delay;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = evt.wave || "square";
+      osc.frequency.setValueAtTime(f0, t);
+
+      if (f1 !== f0) {
+        if (evt.slide === "step") {
+          const steps = Math.max(2, evt.steps || 4);
+          for (let i = 1; i < steps; i++) {
+            const frac = i / (steps - 1);
+            const stepFreq = f0 + (f1 - f0) * frac;
+            osc.frequency.setValueAtTime(stepFreq, t + (dur * i) / steps);
+          }
+        } else if (evt.slide === "exp") {
+          osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+        }
+      }
+
+      let lfo = null;
+      if (evt.vibHz && evt.vibDepth) {
+        lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.setValueAtTime(evt.vibHz, t);
+        lfoGain.gain.setValueAtTime(evt.vibDepth, t);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        lfo.start(t);
+        lfo.stop(t + dur + 0.02);
+      }
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + Math.min(0.012, dur * 0.25));
+      gain.gain.setValueAtTime(vol, Math.max(t + 0.015, t + dur - 0.02));
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    },
+    chipNoise(evt) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const delay = evt.delay || 0;
+      const dur = Math.max(0.03, evt.dur || 0.08);
+      const vol = evt.vol || 0.07;
+      const t = ctx.currentTime + delay;
+
+      const src = ctx.createBufferSource();
+      src.buffer = this.getNoiseBuffer(ctx);
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.setValueAtTime(1.6, t);
+      filter.frequency.setValueAtTime(Math.max(100, evt.cutoff || 1200), t);
+      if (evt.endCutoff && evt.endCutoff !== evt.cutoff) {
+        filter.frequency.exponentialRampToValueAtTime(Math.max(100, evt.endCutoff), t + dur);
+      }
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(t);
+      src.stop(t + dur + 0.02);
     },
     playPop() {
       this.tone(520 + Math.random() * 140, 0.07, "triangle", 0.12, 0);
@@ -229,24 +478,40 @@
       this.tone(330, 0.14, "sine", 0.11, 0);
       this.tone(277, 0.2, "sine", 0.11, 0.12);
     },
-    playDinoChirp(pitchOffset = 0) {
-      const base = 460 + pitchOffset * 30;
+    playDinoCry(dinoId) {
+      const recipe = DINO_CRIES[dinoId] || DINO_CRIES.sprout;
+      recipe.forEach((evt) => {
+        if (evt.noise) this.chipNoise(evt);
+        else this.chipNote(evt);
+      });
+    },
+    playDinoChirp(pitchOffsetOrId = 0) {
+      if (typeof pitchOffsetOrId === "string") {
+        this.playDinoCry(pitchOffsetOrId);
+        return;
+      }
+      const base = 460 + pitchOffsetOrId * 30;
       this.tone(base, 0.09, "triangle", 0.14, 0);
       this.tone(base * 1.35, 0.12, "triangle", 0.14, 0.08);
     },
-    playHatchFanfare() {
+    playHatchBuildup() {
+      this.chipNote({ wave: "square", f0: 220, f1: 260, dur: 0.08, delay: 0.0, vol: 0.09, slide: "step", steps: 2 });
+      this.chipNote({ wave: "square", f0: 277, f1: 330, dur: 0.08, delay: 0.26, vol: 0.09, slide: "step", steps: 2 });
+      this.chipNote({ wave: "square", f0: 349, f1: 415, dur: 0.08, delay: 0.52, vol: 0.10, slide: "step", steps: 3 });
+      this.chipNote({ wave: "square", f0: 440, f1: 554, dur: 0.09, delay: 0.78, vol: 0.10, slide: "step", steps: 3 });
+      this.chipNote({ wave: "triangle", f0: 520, f1: 920, dur: 0.16, delay: 0.94, vol: 0.13, slide: "exp" });
+    },
+    playHatchFanfare(dinoId = null) {
       const fanfare = [
-        [523.25, 0.14, 0],
-        [523.25, 0.14, 0.14],
-        [523.25, 0.14, 0.28],
-        [659.25, 0.28, 0.42],
-        [587.33, 0.14, 0.72],
-        [659.25, 0.14, 0.88],
-        [783.99, 0.38, 1.04],
-        [1046.5, 0.48, 1.32],
+        [523.25, 0.12, 0],
+        [659.25, 0.12, 0.11],
+        [783.99, 0.14, 0.22],
+        [1046.5, 0.36, 0.36],
+        [1318.5, 0.32, 0.54],
       ];
       fanfare.forEach(([f, d, t]) => this.tone(f, d, "triangle", 0.18, t));
-      setTimeout(() => this.playDinoChirp(3), 1450);
+      const targetId = dinoId || (state.park && state.park.activeBuddy) || "sprout";
+      setTimeout(() => this.playDinoCry(targetId), 920);
     },
   };
 
@@ -426,6 +691,7 @@
   let targetEgg = nextTargetDino();
   let audioUnlocked = false;
   let pendingEggReady = false;
+  let hatchRevealTimer = null;
 
   // ---------- DOM Elements ----------
   const elHudStreak = document.getElementById("hud-streak");
@@ -543,6 +809,14 @@
     },
 
     start() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.startVoiceListening === "function") {
+        this.userWantsMic = true;
+        this.pausedForPlayback = false;
+        this.updateButton();
+        this.setStatus("🎤 Mic on! Say one letter at a time (or 'undo', 'clear', 'check').");
+        window.AndroidBridge.startVoiceListening();
+        return;
+      }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         this.setStatus("🎤 Voice letter-spelling works in Chrome or Edge.");
@@ -553,6 +827,39 @@
       this.updateButton();
       this.setStatus("🎤 Mic on! Say one letter at a time (or 'undo', 'clear', 'check').");
       this._startRec(SR);
+    },
+
+    _handleAlternatives(alts) {
+      if (Date.now() < this.suppressUntil || this.pausedForPlayback) return;
+      if (anyModalOpen() || roundPhase !== "input" || !currentSlot) return;
+
+      const parsed = parseSpokenLetters(alts, currentSlot.wordObj.word);
+      if (parsed.actions.length > 0) {
+        const heardLetters = [];
+        for (const act of parsed.actions) {
+          if (act.type === "char") {
+            typeCharacter(act.ch);
+            heardLetters.push(act.ch === " " ? "␣" : act.ch.toUpperCase());
+          } else if (act.type === "undo") {
+            handleBackspace();
+            heardLetters.push("⌫");
+          } else if (act.type === "clear") {
+            SoundFX.playBackspace();
+            clearTypedInput();
+            heardLetters.push("clear");
+          } else if (act.type === "check") {
+            handleCheck();
+          }
+        }
+        if (heardLetters.length > 0 && roundPhase === "input") {
+          this.setStatus(`🎤 Heard: ${heardLetters.join(" ")}`);
+        }
+      } else if (parsed.rejectedWholeWord) {
+        SoundFX.playTryAgain();
+        this.setStatus("🎤 Say one letter at a time — don't say the whole word!");
+        elBuddySpeech.textContent = "Say one letter at a time (like C - A - T), not the whole word!";
+        renderBuddy("encourage");
+      }
     },
 
     _startRec(SR) {
@@ -571,9 +878,6 @@
       };
 
       rec.onresult = (event) => {
-        if (Date.now() < this.suppressUntil || this.pausedForPlayback) return;
-        if (anyModalOpen() || roundPhase !== "input" || !currentSlot) return;
-
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const res = event.results[i];
           if (!res.isFinal) continue;
@@ -581,33 +885,7 @@
           for (let k = 0; k < res.length; k++) {
             alts.push(res[k].transcript);
           }
-          const parsed = parseSpokenLetters(alts, currentSlot.wordObj.word);
-          if (parsed.actions.length > 0) {
-            const heardLetters = [];
-            for (const act of parsed.actions) {
-              if (act.type === "char") {
-                typeCharacter(act.ch);
-                heardLetters.push(act.ch === " " ? "␣" : act.ch.toUpperCase());
-              } else if (act.type === "undo") {
-                handleBackspace();
-                heardLetters.push("⌫");
-              } else if (act.type === "clear") {
-                SoundFX.playBackspace();
-                clearTypedInput();
-                heardLetters.push("clear");
-              } else if (act.type === "check") {
-                handleCheck();
-              }
-            }
-            if (heardLetters.length > 0 && roundPhase === "input") {
-              this.setStatus(`🎤 Heard: ${heardLetters.join(" ")}`);
-            }
-          } else if (parsed.rejectedWholeWord) {
-            SoundFX.playTryAgain();
-            this.setStatus("🎤 Say one letter at a time — don't say the whole word!");
-            elBuddySpeech.textContent = "Say one letter at a time (like C - A - T), not the whole word!";
-            renderBuddy("encourage");
-          }
+          this._handleAlternatives(alts);
         }
       };
 
@@ -645,6 +923,9 @@
       this.pausedForPlayback = false;
       this.isListening = false;
       clearTimeout(this.resumeTimer);
+      if (window.AndroidBridge && typeof window.AndroidBridge.stopVoiceListening === "function") {
+        window.AndroidBridge.stopVoiceListening();
+      }
       if (this.rec) {
         try { this.rec.onend = null; this.rec.stop(); } catch {}
         this.rec = null;
@@ -657,6 +938,9 @@
       if (!this.userWantsMic) return;
       this.pausedForPlayback = true;
       clearTimeout(this.resumeTimer);
+      if (window.AndroidBridge && typeof window.AndroidBridge.stopVoiceListening === "function") {
+        window.AndroidBridge.stopVoiceListening();
+      }
       if (this.rec) {
         try { this.rec.onend = null; this.rec.stop(); } catch {}
         this.rec = null;
@@ -670,10 +954,43 @@
       this.resumeTimer = setTimeout(() => {
         this.pausedForPlayback = false;
         this.suppressUntil = Date.now() + 200;
+        if (window.AndroidBridge && typeof window.AndroidBridge.startVoiceListening === "function") {
+          if (this.userWantsMic) window.AndroidBridge.startVoiceListening();
+          return;
+        }
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (SR && this.userWantsMic) this._startRec(SR);
       }, delayMs);
     },
+  };
+
+  window.onNativeVoiceResult = function (jsonStr) {
+    try {
+      const alts = JSON.parse(jsonStr);
+      if (Array.isArray(alts)) {
+        VoiceSpeller._handleAlternatives(alts);
+      }
+    } catch {
+      // ignore malformed native recognition payload
+    }
+  };
+
+  window.onNativeVoiceError = function (msg, isFatal) {
+    if (isFatal) {
+      VoiceSpeller.userWantsMic = false;
+      VoiceSpeller.isListening = false;
+      VoiceSpeller.updateButton();
+    }
+    if (msg) VoiceSpeller.setStatus(msg);
+  };
+
+  window.onNativeVoiceState = function (isListening) {
+    VoiceSpeller.isListening = !!isListening;
+    VoiceSpeller.updateButton();
+  };
+
+  window.onNativeTtsDone = function () {
+    VoiceSpeller.resumeAfterPlayback(280);
   };
 
   // ---------- Audio Playback ----------
@@ -701,6 +1018,10 @@
   }
 
   function speakWordFallback(text, rate = 1.0) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.speakText === "function") {
+      window.AndroidBridge.speakText(String(text), Number(rate) || 1.0);
+      return;
+    }
     if (!("speechSynthesis" in window)) {
       VoiceSpeller.resumeAfterPlayback(250);
       return;
@@ -719,11 +1040,20 @@
   }
 
   function readClueAloud() {
-    if (!currentSlot || !("speechSynthesis" in window)) return;
+    if (!currentSlot) return;
     const w = currentSlot.wordObj;
+    const clueText = `${w.pos}. ${w.definition}`;
     VoiceSpeller.pauseForPlayback();
+    if (window.AndroidBridge && typeof window.AndroidBridge.speakText === "function") {
+      window.AndroidBridge.speakText(clueText, 0.95);
+      return;
+    }
+    if (!("speechSynthesis" in window)) {
+      VoiceSpeller.resumeAfterPlayback(280);
+      return;
+    }
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(`${w.pos}. ${w.definition}`);
+    const u = new SpeechSynthesisUtterance(clueText);
     u.lang = "en-US";
     u.rate = 0.95;
     u.onend = () => VoiceSpeller.resumeAfterPlayback(280);
@@ -833,6 +1163,8 @@
     roundPhase = "correct_feedback";
     const w = currentSlot.wordObj;
     const isFirstTry = !currentMissedOnce;
+    const prevTarget = nextTargetDino();
+    const prevStage = window.getEggStage(state.stats.eggPoints, prevTarget.cost).stage;
 
     let earnedPts = 0;
     let streakBonus = 0;
@@ -875,6 +1207,8 @@
     }
 
     targetEgg = nextTargetDino();
+    const nextStageInfo = window.getEggStage(state.stats.eggPoints, targetEgg.cost);
+    const newStageReached = nextStageInfo.stage > prevStage;
     pendingEggReady = state.stats.eggPoints >= targetEgg.cost;
 
     // Celebrations!
@@ -907,7 +1241,7 @@
       : `<div class="points-pop">+${earnedPts} pts! ⭐</div>`;
 
     elFeedback.innerHTML = `<div>🌟 Awesome job! 🌟</div><div class="correct-reveal">${w.word}</div>${ptsBadge}${extraNote}`;
-    renderAll("happy", msg);
+    renderAll("happy", msg, { triggerHit: true, newStageReached, earnedPts });
   }
 
   function onSpellMiss() {
@@ -939,7 +1273,31 @@
   }
 
   // ---------- Egg Hatching & Round Complete Modals ----------
+  function renderHatchShellPieces(eggBg) {
+    const stroke = "#1e293b";
+    return `
+      <svg class="hatch-shell-half hatch-shell-left" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M 48 12 C 26 14, 14 32, 16 48 L 36 42 L 30 30 L 44 24 Z" fill="${eggBg}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <svg class="hatch-shell-half hatch-shell-right" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M 12 12 C 34 14, 46 32, 44 48 L 24 42 L 30 30 L 16 24 Z" fill="${eggBg}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    `;
+  }
+
+  function boopElement(el, clsName = "dino-boop") {
+    if (!el) return;
+    el.classList.remove(clsName);
+    void el.offsetWidth;
+    el.classList.add(clsName);
+  }
+
   function hatchNextEgg() {
+    if (hatchRevealTimer) {
+      clearTimeout(hatchRevealTimer);
+      hatchRevealTimer = null;
+    }
+
     pendingEggReady = false;
     const hatchInfo = nextTargetDino();
     const dino = hatchInfo.dino;
@@ -958,23 +1316,69 @@
     targetEgg = nextTargetDino();
     pendingEggReady = state.stats.eggPoints >= targetEgg.cost;
 
-    SoundFX.playHatchFanfare();
-    FXCanvas.launchFireworks();
+    const overlay = document.getElementById("hatch-overlay");
+    const card = overlay.querySelector(".hatch-modal-card");
+    const kicker = document.getElementById("hatch-kicker");
+    const titleEl = document.getElementById("hatch-title");
+    const rarityWrap = document.getElementById("hatch-rarity-wrap");
+    const stageEl = document.getElementById("hatch-dino-stage");
+    const tapHintEl = document.getElementById("hatch-tap-hint");
+    const factEl = document.getElementById("hatch-fact");
+    const statsEl = document.getElementById("hatch-stats");
 
-    const titleText = isGolden
-      ? `✨ You Hatched Golden ${dino.name}! ✨`
-      : `You Hatched ${dino.name} the ${dino.species}!`;
-    document.getElementById("hatch-title").textContent = titleText;
-    document.getElementById("hatch-rarity-wrap").innerHTML =
-      `<span class="rarity-badge ${dino.rarity.toLowerCase()}">${dino.rarity}${isGolden ? " • Golden" : ""}</span>`;
-    document.getElementById("hatch-dino-stage").innerHTML = window.renderDinoSVG(dino.id, "happy", isGolden);
-    document.getElementById("hatch-fact").textContent = dino.fact;
-    document.getElementById("hatch-stats").textContent =
-      `⭐ Total Points: ${state.stats.totalPoints} • Next Egg: ${targetEgg.dino.name} (${state.stats.eggPoints}/${targetEgg.cost} pts)`;
+    // Phase 1: Dramatic egg shake & buildup
+    if (card) {
+      card.classList.remove("is-revealed");
+      card.classList.add("is-hatching");
+    }
+    kicker.textContent = "🥚 OH! THE EGG IS HATCHING! 🥚";
+    titleEl.textContent = "Watch closely...";
+    rarityWrap.innerHTML = "";
+    tapHintEl.textContent = "";
+    factEl.textContent = "";
+    statsEl.textContent = "";
+    stageEl.onclick = null;
+    stageEl.innerHTML = `<div class="hatch-egg-anim">${window.renderEggSVG(Math.max(1, hatchInfo.cost - 1), hatchInfo.cost, dino.id)}</div>`;
 
-    document.getElementById("hatch-overlay").classList.remove("hidden");
+    overlay.classList.remove("hidden");
+    SoundFX.playHatchBuildup();
     renderHUD();
+    renderBuddy("happy");
     renderEgg();
+
+    // Phase 2: Burst reveal + confetti fireworks + dino's own chiptune cry
+    hatchRevealTimer = setTimeout(() => {
+      hatchRevealTimer = null;
+      if (card) {
+        card.classList.remove("is-hatching");
+        card.classList.add("is-revealed");
+      }
+
+      kicker.textContent = "🎉 EGG HATCHED! 🎉";
+      titleEl.textContent = isGolden
+        ? `✨ You Hatched Golden ${dino.name}! ✨`
+        : `You Hatched ${dino.name} the ${dino.species}!`;
+      rarityWrap.innerHTML = `<span class="rarity-badge ${dino.rarity.toLowerCase()}">${dino.rarity}${isGolden ? " • Golden" : ""}</span>`;
+      stageEl.innerHTML = `
+        <div class="hatch-burst-wrap">
+          <div class="hatch-flash-ring"></div>
+          ${renderHatchShellPieces(dino.eggBg)}
+          <div class="hatch-dino-reveal">${window.renderDinoSVG(dino.id, "happy", isGolden)}</div>
+        </div>
+      `;
+      tapHintEl.textContent = `🔊 Tap ${dino.name} to hear its sound!`;
+      factEl.textContent = dino.fact;
+      statsEl.textContent =
+        `⭐ Total Points: ${state.stats.totalPoints} • Next Egg: ${targetEgg.dino.name} (${state.stats.eggPoints}/${targetEgg.cost} pts)`;
+
+      stageEl.onclick = () => {
+        SoundFX.playDinoCry(dino.id);
+        boopElement(stageEl.querySelector(".hatch-dino-reveal"), "dino-boop");
+      };
+
+      SoundFX.playHatchFanfare(dino.id);
+      FXCanvas.launchFireworks();
+    }, 1150);
   }
 
   function showRoundCompleteModal() {
@@ -1026,11 +1430,28 @@
     elBuddyCaption.textContent = `Buddy: ${dino.name}`;
   }
 
-  function renderEgg() {
+  function renderEgg(hitOpts = null) {
     targetEgg = nextTargetDino();
     elEggStage.innerHTML = window.renderEggSVG(state.stats.eggPoints, targetEgg.cost, targetEgg.dino.id);
+    const stageInfo = window.getEggStage(state.stats.eggPoints, targetEgg.cost);
     const left = Math.max(0, targetEgg.cost - state.stats.eggPoints);
-    elEggCaption.textContent = left === 0 ? "Ready to hatch!" : `${left} pts to hatch`;
+    elEggStage.classList.toggle("egg-ready", left === 0);
+    elEggCaption.textContent = left === 0 ? "Ready to hatch! (Tap egg)" : `${stageInfo.label} • ${left} pts left`;
+
+    if (hitOpts && hitOpts.triggerHit) {
+      elEggStage.classList.remove("egg-hit");
+      void elEggStage.offsetWidth;
+      elEggStage.classList.add("egg-hit");
+
+      const pop = document.createElement("div");
+      pop.className = "egg-crack-pop";
+      pop.textContent = hitOpts.newStageReached ? "💥 CRACK!" : `✨ +${hitOpts.earnedPts}`;
+      elEggStage.appendChild(pop);
+      setTimeout(() => {
+        elEggStage.classList.remove("egg-hit");
+        if (pop.parentNode) pop.remove();
+      }, 960);
+    }
   }
 
   function renderSlotsAndTiles() {
@@ -1151,10 +1572,10 @@
     }
   }
 
-  function renderAll(buddyMood = "idle", speechText = null) {
+  function renderAll(buddyMood = "idle", speechText = null, eggHitOpts = null) {
     renderHUD();
     renderBuddy(buddyMood);
-    renderEgg();
+    renderEgg(eggHitOpts);
 
     if (currentSlot) {
       const w = currentSlot.wordObj;
@@ -1277,21 +1698,71 @@
     }
   });
 
+  const MOBILE_SENTINEL = "\u200B";
+  function resetMobileSentinel() {
+    elMobileInput.value = MOBILE_SENTINEL;
+    try {
+      elMobileInput.setSelectionRange(1, 1);
+    } catch {}
+  }
+
   elSlotsArea.addEventListener("click", () => {
     if (state.settings.inputMode === "keyboard" && roundPhase === "input") {
+      resetMobileSentinel();
       elMobileInput.focus({ preventScroll: true });
+      resetMobileSentinel();
+    }
+  });
+  elMobileInput.addEventListener("beforeinput", (e) => {
+    if (e.inputType === "insertLineBreak") {
+      e.preventDefault();
+      handleCheck();
+      return;
+    }
+    if (e.inputType === "deleteContentBackward" && elMobileInput.value.length === 0) {
+      e.preventDefault();
+      handleBackspace();
+      resetMobileSentinel();
     }
   });
   elMobileInput.addEventListener("input", (e) => {
-    const val = e.target.value;
-    e.target.value = "";
-    for (const ch of val) {
+    const raw = e.target.value;
+    if (raw === "") {
+      handleBackspace();
+      resetMobileSentinel();
+      return;
+    }
+    const clean = raw.replace(/\u200B/g, "");
+    for (const ch of clean) {
       if (ch === " " || ch === "-" || isAlphaChar(ch)) typeCharacter(ch);
     }
+    resetMobileSentinel();
   });
 
+  window.onAndroidBack = function () {
+    const closable = [
+      { id: "parents-overlay", action: () => document.getElementById("btn-close-parents").click() },
+      { id: "park-overlay", action: () => document.getElementById("btn-close-park").click() },
+      { id: "round-overlay", action: () => document.getElementById("btn-next-round").click() },
+      { id: "hatch-overlay", action: () => {
+        const card = document.querySelector("#hatch-overlay .hatch-modal-card");
+        if (card && !card.classList.contains("is-hatching")) {
+          document.getElementById("btn-next-mission").click();
+        }
+      } },
+    ];
+    for (const item of closable) {
+      const el = document.getElementById(item.id);
+      if (el && !el.classList.contains("hidden")) {
+        item.action();
+        return "closed";
+      }
+    }
+    return "exit";
+  };
+
   // ---------- Modals: Dino Park & Parent Corner ----------
-  function openParkModal() {
+  function openParkModal(boopDinoId = null) {
     const grid = document.getElementById("park-grid");
     grid.innerHTML = "";
     const hatchedMap = {};
@@ -1311,12 +1782,16 @@
           <span class="rarity-badge ${dino.rarity.toLowerCase()}">${dino.rarity}</span>
           <div class="park-sub">${isBuddy ? "⭐ Active Buddy" : dino.species}</div>
         `;
+        if (boopDinoId === dino.id) {
+          tile.classList.add("tile-boop");
+        }
         tile.onclick = () => {
           state.park.activeBuddy = dino.id;
           saveState();
-          SoundFX.playDinoChirp(idx % 5);
-          openParkModal();
+          SoundFX.playDinoCry(dino.id);
+          openParkModal(dino.id);
           renderBuddy("happy");
+          boopElement(elBuddyStage, "dino-boop");
         };
       } else {
         tile.innerHTML = `
@@ -1382,10 +1857,23 @@
   }
 
   // ---------- Wire UI Events ----------
+  elBuddyStage.onclick = () => {
+    const activeId = state.park.activeBuddy || "sprout";
+    SoundFX.playDinoCry(activeId);
+    boopElement(elBuddyStage, "dino-boop");
+  };
+
+  elEggStage.onclick = () => {
+    const tgt = nextTargetDino();
+    if (pendingEggReady || state.stats.eggPoints >= tgt.cost) {
+      hatchNextEgg();
+    }
+  };
+
   document.getElementById("btn-start-adventure").onclick = () => {
     audioUnlocked = true;
     SoundFX.ensure();
-    SoundFX.playDinoChirp(1);
+    SoundFX.playDinoCry(state.park.activeBuddy || "sprout");
     document.getElementById("welcome-overlay").classList.add("hidden");
     playWordAudio(1.0);
     if (state.settings.autoClue) {
@@ -1437,10 +1925,18 @@
   };
 
   document.getElementById("btn-hatch-park").onclick = () => {
+    if (hatchRevealTimer) {
+      clearTimeout(hatchRevealTimer);
+      hatchRevealTimer = null;
+    }
     document.getElementById("hatch-overlay").classList.add("hidden");
     openParkModal();
   };
   document.getElementById("btn-next-mission").onclick = () => {
+    if (hatchRevealTimer) {
+      clearTimeout(hatchRevealTimer);
+      hatchRevealTimer = null;
+    }
     document.getElementById("hatch-overlay").classList.add("hidden");
     if (pendingEggReady) {
       hatchNextEgg();
@@ -1495,7 +1991,12 @@
   };
 
   document.getElementById("btn-export-save").onclick = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const payload = JSON.stringify(state, null, 2);
+    if (window.AndroidBridge && typeof window.AndroidBridge.exportBackup === "function") {
+      window.AndroidBridge.exportBackup(payload, "dino_spell_hatchery_backup.json");
+      return;
+    }
+    const blob = new Blob([payload], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "dino_spell_hatchery_backup.json";

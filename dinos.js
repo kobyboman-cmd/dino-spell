@@ -410,22 +410,46 @@
     `;
   }
 
+  const EGG_STAGE_LABELS = [
+    "Warm & cozy",
+    "Tiny crack!",
+    "Branching crack!",
+    "Side crack!",
+    "Glowing cracks!",
+    "Eyes peeking!",
+    "Shell flaking!",
+    "Shining bright!",
+    "Wiggling hard!",
+    "Almost hatching!",
+    "Hatching now!",
+  ];
+
+  function getEggStage(progress, total) {
+    const safeProgress = Math.max(0, Number(progress) || 0);
+    const ratio = total > 0 ? safeProgress / total : 0;
+    let stage = 0;
+    if (ratio >= 1) stage = 10;
+    else if (ratio >= 0.93) stage = 9;
+    else if (ratio >= 0.85) stage = 8;
+    else if (ratio >= 0.74) stage = 7;
+    else if (ratio >= 0.62) stage = 6;
+    else if (ratio >= 0.50) stage = 5;
+    else if (ratio >= 0.40) stage = 4;
+    else if (ratio >= 0.28) stage = 3;
+    else if (ratio >= 0.15) stage = 2;
+    else if (safeProgress > 0) stage = 1;
+    return { stage, label: EGG_STAGE_LABELS[stage] };
+  }
+
   function renderEggSVG(progress, total, dinoId) {
     const d = getDinoById(dinoId);
-    const ratio = total > 0 ? progress / total : 0;
+    const { stage, label } = getEggStage(progress, total);
     const stroke = "#1e293b";
 
-    let crackPaths = "";
-    let peekEyes = "";
-    let aura = "";
-    let stateClass = "egg-bob";
-
-    if (ratio >= 1) {
-      stateClass = "egg-hatched";
-      aura = `<circle cx="70" cy="60" r="52" fill="#fef08a" opacity="0.5"/>`;
+    if (stage >= 10) {
       return `
-        <svg viewBox="0 0 140 128" class="egg-svg ${stateClass}">
-          ${aura}
+        <svg viewBox="0 0 140 128" class="egg-svg egg-hatched" data-egg-stage="10" aria-label="${label}">
+          <circle cx="70" cy="60" r="52" fill="#fef08a" opacity="0.5"/>
           <ellipse cx="70" cy="110" rx="44" ry="10" fill="#a16207" stroke="${stroke}" stroke-width="2.5"/>
           <path d="M 36 86 Q 70 108 104 86 L 96 66 L 84 74 L 70 62 L 56 74 L 44 66 Z" fill="${d.eggBg}" stroke="${stroke}" stroke-width="2.8" stroke-linejoin="round"/>
           <text x="20" y="34" font-size="22">✨</text>
@@ -435,18 +459,41 @@
       `;
     }
 
-    if (ratio >= 0.9) {
+    let aura = "";
+    let lightRays = "";
+    let shellExtras = "";
+    let peekEyes = "";
+    let crackPaths = "";
+    let flyingChips = "";
+    let stateClass = "egg-bob";
+
+    if (stage >= 8) {
       stateClass = "egg-urgent";
-      aura = `<circle cx="70" cy="62" r="48" fill="#fde047" opacity="0.38"/>`;
-    } else if (ratio >= 0.25) {
+    } else if (stage >= 2) {
       stateClass = "egg-wobble";
     }
 
-    if (ratio >= 0.25) {
-      crackPaths += `<path d="M 52 50 L 62 58 L 56 66 L 68 72" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (stage >= 1) {
+      // Stage 1: Initial hairline crack on left side
+      crackPaths += `<path d="M 52 52 L 58 58 L 54 65" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    if (ratio >= 0.5) {
-      crackPaths += `<path d="M 88 46 L 78 55 L 86 63 L 74 70" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (stage >= 2) {
+      // Stage 2: Forked crack + first fallen shell chip in nest
+      crackPaths += `<path d="M 58 58 L 67 62 M 54 65 L 62 72" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      shellExtras += `<polygon points="44,104 51,101 50,108" fill="${d.eggBg}" stroke="${stroke}" stroke-width="1.5"/>`;
+    }
+    if (stage >= 3) {
+      // Stage 3: Right side crack
+      crackPaths += `<path d="M 89 48 L 79 56 L 86 64 L 75 71" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    if (stage >= 4) {
+      // Stage 4: Top dome crack + warm underglow
+      aura = `<circle cx="70" cy="64" r="44" fill="#fde047" opacity="0.22"/>`;
+      crackPaths += `<path d="M 70 18 L 66 29 L 74 37 L 68 46" fill="none" stroke="${stroke}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+      crackPaths += `<path d="M 66 29 L 74 37" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round"/>`;
+    }
+    if (stage >= 5) {
+      // Stage 5: Center horizontal split with glowing eyes peeking out
       peekEyes = `
         <ellipse cx="70" cy="60" rx="22" ry="9" fill="#0f172a"/>
         <circle cx="62" cy="60" r="4" fill="#fde047"/>
@@ -455,13 +502,48 @@
         <circle cx="79" cy="59" r="1.5" fill="#ffffff"/>
       `;
     }
-    if (ratio >= 0.8) {
+    if (stage >= 6) {
+      // Stage 6: Lower flaking cracks + more nest shell fragments
+      crackPaths += `<path d="M 42 78 L 54 84 L 49 93 M 98 76 L 86 83 L 92 92" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      shellExtras += `
+        <polygon points="88,105 96,102 94,109" fill="${d.eggBg}" stroke="${stroke}" stroke-width="1.5"/>
+        <polygon points="64,109 71,106 72,112" fill="${d.eggBg}" stroke="${stroke}" stroke-width="1.5"/>
+      `;
+    }
+    if (stage >= 7) {
+      // Stage 7: Golden light beams radiating from cracks + sparkles
+      aura = `<circle cx="70" cy="62" r="48" fill="#fde047" opacity="0.34"/>`;
+      lightRays = `
+        <line x1="22" y1="54" x2="31" y2="57" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+        <line x1="118" y1="54" x2="109" y2="57" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+        <line x1="26" y1="36" x2="36" y2="42" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <line x1="114" y1="36" x2="104" y2="42" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+      `;
       crackPaths += `<path d="M 44 74 L 58 78 L 70 72 L 82 79 L 96 74" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>`;
+    }
+    if (stage >= 8) {
+      // Stage 8: Crest peeking at top crack + tilted mini cap feel
+      shellExtras += `
+        <path d="M 63 22 L 70 11 L 77 22 Z" fill="${d.body}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 52 24 Q 70 17 88 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+      `;
+    }
+    if (stage >= 9) {
+      // Stage 9: Intense golden aura + flying shell chips ready to pop
+      aura = `<circle cx="70" cy="60" r="53" fill="#fde047" opacity="0.48"/>`;
+      flyingChips = `
+        <polygon points="24,68 31,64 29,72" fill="${d.eggBg}" stroke="${stroke}" stroke-width="1.6"/>
+        <polygon points="111,64 118,69 110,72" fill="${d.eggBg}" stroke="${stroke}" stroke-width="1.6"/>
+        <polygon points="66,6 73,4 71,10" fill="${d.eggBg}" stroke="${stroke}" stroke-width="1.5"/>
+        <text x="16" y="28" font-size="14">✨</text>
+        <text x="108" y="28" font-size="14">✨</text>
+      `;
     }
 
     return `
-      <svg viewBox="0 0 140 128" class="egg-svg ${stateClass}" aria-label="Mystery Dinosaur Egg">
+      <svg viewBox="0 0 140 128" class="egg-svg ${stateClass}" data-egg-stage="${stage}" aria-label="Mystery Dinosaur Egg — ${label}">
         ${aura}
+        ${lightRays}
         <ellipse cx="70" cy="112" rx="46" ry="11" fill="#92400e" stroke="${stroke}" stroke-width="2.5"/>
         <path d="M 26 108 Q 70 122 114 108" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
         <path d="M 70 16 C 95 16, 108 52, 106 80 C 104 100, 88 108, 70 108 C 52 108, 36 100, 34 80 C 32 52, 45 16, 70 16 Z"
@@ -473,6 +555,8 @@
         <path d="M 55 24 Q 44 36 42 54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
         ${peekEyes}
         ${crackPaths}
+        ${shellExtras}
+        ${flyingChips}
       </svg>
     `;
   }
@@ -480,6 +564,7 @@
   window.DINO_ROSTER = DINO_ROSTER;
   window.STARTER_BUDDY = STARTER_BUDDY;
   window.getDinoById = getDinoById;
+  window.getEggStage = getEggStage;
   window.renderDinoSVG = renderDinoSVG;
   window.renderEggSVG = renderEggSVG;
 })();
